@@ -1,0 +1,12 @@
+include LICENSE
+include THIRD_PARTY_LICENSES.md
+include README.md
+include README_de.md
+include SECURITY.md
+include RELEASE_GATE.md
+include llms.txt
+include CHANGELOG.md
+include config.example.json
+exclude LOCK*
+exclude LOCK*.txt
+recursive-exclude * __pycache__ *.py[cod]

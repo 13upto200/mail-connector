@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cli-llm-imap-connector"
+version = "0.1.2"
+description = "Local-first IMAP connector with SQLite cache and LLM-friendly JSON CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+authors = [{ name = "Lukas Geiger" }]
+dependencies = []
+keywords = [
+    "imap",
+    "email",
+    "sqlite",
+    "fts5",
+    "llm",
+    "ai-agents",
+    "local-first",
+    "json-cli",
+    "zero-trust",
+    "privacy",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/13upto200/mail-connector"
+Repository = "https://github.com/13upto200/mail-connector"
+Issues = "https://github.com/13upto200/mail-connector/issues"
+Documentation = "https://github.com/13upto200/mail-connector#readme"
+Changelog = "https://github.com/13upto200/mail-connector/blob/main/CHANGELOG.md"
+Security = "https://github.com/13upto200/mail-connector/blob/main/SECURITY.md"
+Organization = "https://github.com/13upto200"
+"Third-Party Licenses" = "https://github.com/13upto200/mail-connector/blob/main/THIRD_PARTY_LICENSES.md"
+"LLM Ready" = "https://github.com/13upto200/mail-connector/blob/main/llms.txt"
+
+[project.optional-dependencies]
+keyring = ["keyring>=25"]
+dev = ["pytest>=7", "ruff>=0.6"]
+
+[project.scripts]
+mailc = "mail_connector.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mail_connector*"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+pythonpath = "."
+testpaths = ["tests"]
+norecursedirs = [".git", ".pytest_cache", "__pycache__", "build", "dist"]
+addopts = "-ra -v"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # line too long
+    "E402",  # module level import not at top of file
+]

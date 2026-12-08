@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 490" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14171f"/>
+      <stop offset="100%" stop-color="#1e2330"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Terminal Window Container -->
+  <g filter="url(#shadow)">
+    <!-- Window Body -->
+    <rect x="25" y="20" width="800" height="450" rx="10" fill="url(#bgGrad)" stroke="#2d3548" stroke-width="1.5"/>
+
+    <!-- Window Titlebar -->
+    <path d="M 25 30 Q 25 20 35 20 L 815 20 Q 825 20 825 30 L 825 58 L 25 58 Z" fill="#1b202c"/>
+    <line x1="25" y1="58" x2="825" y2="58" stroke="#2d3548" stroke-width="1"/>
+
+    <!-- Window Controls (Traffic Lights) -->
+    <circle cx="48" cy="39" r="6" fill="#ff5f56" stroke="#e0443e" stroke-width="0.5"/>
+    <circle cx="68" cy="39" r="6" fill="#ffbd2e" stroke="#dea123" stroke-width="0.5"/>
+    <circle cx="88" cy="39" r="6" fill="#27c93f" stroke="#1aab29" stroke-width="0.5"/>
+
+    <!-- Titlebar Title -->
+    <text x="425" y="43" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+      mailc — JSON CLI Session Preview (Local-First &amp; Read-Only Safety)
+    </text>
+  </g>
+
+  <!-- Terminal Content -->
+  <g font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="12.5" xml:space="preserve">
+    <!-- Command 1: sync -->
+    <text x="50" y="85">
+      <tspan fill="#388bfd" font-weight="bold">➜</tspan>
+      <tspan fill="#79c0ff" font-weight="bold"> ~ </tspan>
+      <tspan fill="#e6edf3">mailc sync --account private --folder INBOX --limit 50</tspan>
+    </text>
+
+    <!-- JSON Output 1 -->
+    <text x="50" y="107" fill="#8b949e">{</text>
+    <text x="70" y="125">
+      <tspan fill="#7ee787">"status"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"ok"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"account"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"private"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"folder"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"INBOX"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"mode"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#ff7b72">"EXAMINE_read_only"</tspan>
+    </text>
+    <text x="70" y="143">
+      <tspan fill="#7ee787">"synced_uids"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#d2a8ff">50</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"cached_total"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#d2a8ff">412</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"fts5_indexed"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#79c0ff">true</tspan>
+    </text>
+    <text x="50" y="161" fill="#8b949e">}</text>
+
+    <!-- Command 2: context -->
+    <text x="50" y="195">
+      <tspan fill="#388bfd" font-weight="bold">➜</tspan>
+      <tspan fill="#79c0ff" font-weight="bold"> ~ </tspan>
+      <tspan fill="#e6edf3">mailc context alex@example.org --mode reply --thread-message-id "&lt;msg-42@mail&gt;"</tspan>
+    </text>
+
+    <!-- JSON Output 2 -->
+    <text x="50" y="217" fill="#8b949e">{</text>
+    <text x="70" y="235"><tspan fill="#7ee787">"security"</tspan><tspan fill="#8b949e">: {</tspan></text>
+    <text x="90" y="253">
+      <tspan fill="#7ee787">"content_trust"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#ff7b72" font-weight="bold">"untrusted_external"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"body_access_permitted"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#79c0ff">true</tspan>
+    </text>
+    <text x="70" y="271" fill="#8b949e">},</text>
+    <text x="70" y="289">
+      <tspan fill="#7ee787">"recipient"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"alex@example.org"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"mode"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"reply"</tspan>
+    </text>
+    <text x="70" y="307"><tspan fill="#7ee787">"thread_messages"</tspan><tspan fill="#8b949e">: [</tspan></text>
+    <text x="90" y="325" fill="#8b949e">{</text>
+    <text x="110" y="343">
+      <tspan fill="#7ee787">"uid"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#d2a8ff">412</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"subject"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"Project kickoff schedule"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"extracted_links"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#d2a8ff">2</tspan>
+    </text>
+    <text x="90" y="361" fill="#8b949e">}</text>
+    <text x="70" y="379" fill="#8b949e">],</text>
+    <text x="70" y="397"><tspan fill="#7ee787">"contact_profile"</tspan><tspan fill="#8b949e">: {</tspan></text>
+    <text x="90" y="415">
+      <tspan fill="#7ee787">"preferred_salutation"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"Hi Alex,"</tspan><tspan fill="#8b949e">, </tspan>
+      <tspan fill="#7ee787">"preferred_signoff"</tspan><tspan fill="#8b949e">: </tspan><tspan fill="#a5d6ff">"Best regards"</tspan>
+    </text>
+    <text x="70" y="433" fill="#8b949e">}</text>
+    <text x="50" y="451" fill="#8b949e">}</text>
+  </g>
+</svg>

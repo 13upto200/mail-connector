@@ -1,0 +1,88 @@
+{
+  "schema": "llm-imap-connector-config-v1",
+  "app": {
+    "name": "LLM IMAP Connector",
+    "timezone": "Europe/Berlin"
+  },
+  "database": {
+    "path": "%APP_DATA%/mail_connector.db"
+  },
+  "accounts": [
+    {
+      "id": "private",
+      "label": "Privat",
+      "protocol": "IMAP",
+      "host": "imap.example.org",
+      "port": 993,
+      "timeout_seconds": 30,
+      "username": "user@example.org",
+      "password_env": "MAIL_PRIVATE_PASSWORD",
+      "keyring_service": "LLMImapConnector",
+      "keyring_user": "private",
+      "folders": ["INBOX", "Sent"]
+    }
+  ],
+  "context_fetch": {
+    "on_send": {
+      "enabled": true,
+      "limit": 10,
+      "update_profile": true
+    },
+    "on_reply": {
+      "enabled": true,
+      "limit": 10,
+      "include_thread": true,
+      "prefer_thread": true,
+      "update_profile": true
+    }
+  },
+  "profile_update": {
+    "mode": "lazy_on_write_trigger",
+    "minimum_messages_for_style": 2,
+    "cleanup_profiles_after_days_without_contact": 365,
+    "last_age_check": null,
+    "categories": [
+      "family",
+      "inner-circle",
+      "friends",
+      "colleagues",
+      "professional",
+      "service",
+      "public-institution",
+      "unknown"
+    ]
+  },
+  "blacklist": {
+    "enabled": true,
+    "emails": [],
+    "domains": [],
+    "address_contains": [
+      "no-reply",
+      "noreply",
+      "newsletter",
+      "notifications",
+      "notification",
+      "mailer-daemon",
+      "bounce",
+      "robot",
+      "automated"
+    ],
+    "subject_contains": [
+      "newsletter",
+      "unsubscribe",
+      "abmelden"
+    ]
+  },
+  "permissions": {
+    "read_mail_bodies": true,
+    "write_profiles": true,
+    "send_mail": false,
+    "delete_or_move_mail": false,
+    "open_links": false
+  },
+  "output": {
+    "default_format": "json",
+    "redact_raw_rfc822": true,
+    "links_as_links": true
+  }
+}

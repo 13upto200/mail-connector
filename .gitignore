@@ -1,0 +1,92 @@
+# Python/cache artifacts
+__pycache__/
+*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Local mail connector configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+config.local.json
+config.*.local.json
+*.secret.json
+secrets.json
+credentials.json
+tokens.json
+*.token
+*.key
+*.pem
+*.p12
+*.pfx
+*recovery*code*
+*recovery*codes*
+*recovery*codes*.txt
+
+# Local mail cache and private message artifacts
+data/
+cache/
+mail_cache/
+mail-data/
+exports/
+snapshots/
+*.db
+*.sqlite
+*.sqlite3
+*.eml
+*.mbox
+*.rfc822
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Multi-Host, Locks & Cloud-Sync Hygiene
+LOCK
+LOCK.*
+*.lock
+LOCK*.txt
+LOCK.permissions.json
+uv.lock
+!package-lock.json
+*-conflict-*
+*.sync-conflict-*
+*.conflict
+*-CONFLIT-*
+*.sync-temp-*
+* (kopie)*
+* (copy)*
+* (Kopie)*
+* (Copy)*
+*conflicted copy*
+*.orig
+*.rej
+*.tmp
+*.bak
+*.backup
+
+# SQLite sidecar files
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Local Runtime State & Test Caches
+local-state/
+state/
+.turbo/
+.hypothesis/
+.nyc_output/
+node_modules/

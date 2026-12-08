@@ -1,0 +1,52 @@
+# mail-connector
+
+> Local-first, LLM-friendly IMAP connector with SQLite cache and JSON CLI.
+
+## Overview
+
+mail-connector (`cli-llm-imap-connector`) is a Python package and CLI utility designed for AI agents and local automation pipelines to safely interact with IMAP email servers. It bridges remote mailboxes and local SQLite+FTS5 full-text storage while enforcing strict read-only and fail-closed safety constraints.
+
+- **Package**: `cli-llm-imap-connector`
+- **CLI Command**: `mailc` or `python -m mail_connector.cli`
+- **Version**: `0.1.2`
+- **Python**: `>=3.10`
+- **License**: MIT
+- **Organization**: `13upto200`
+- **Repository**: `https://github.com/13upto200/mail-connector`
+- **Audited**: 2026-09-18
+
+## Key Architectural & Safety Invariants
+
+1. **Read-Only Remote IMAP (`INV-MAIL-01`)**: All IMAP folder access is opened read-only (`EXAMINE` mode). The connector cannot delete, alter, expunge, or move remote emails.
+2. **Untrusted External Data Boundary (`INV-MAIL-02`)**: Mail bodies and subject lines are classified as untrusted external user input. Context exports include explicit `security.content_trust="untrusted_external"` metadata.
+3. **Fail-Closed Body Gating (`INV-MAIL-03`)**: Setting `permissions.read_mail_bodies=false` fetches headers only during sync, purges cached bodies from SQLite, and restricts search to metadata. Re-enabling bodies requires a re-sync.
+4. **Fail-Closed Link Opening (`INV-MAIL-04`)**: Link opening (`open-link`) requires explicit `permissions.open_links=true` in config AND an explicit `--yes` confirmation flag. Extraction never makes outgoing HTTP requests.
+5. **Zero Outgoing SMTP (`INV-MAIL-05`)**: SMTP sending, drafting directly on server, and outbound transmission are not implemented.
+6. **Local-First SQLite & FTS5 (`INV-MAIL-06`)**: All synced messages, headers, and metadata are indexed in local SQLite with full-text search (FTS5) under platform-native directories (`%LOCALAPPDATA%`, `~/Library/Application Support`, or `$XDG_DATA_HOME`).
+7. **Structured JSON Output (`INV-MAIL-08`)**: All CLI commands output machine-readable JSON to stdout, making it directly consumable by LLM agents.
+8. **Credential Security (`INV-MAIL-07`)**: Passwords resolved in order: environment variable (`password_env`), OS keyring (`keyring_service`), or local private config. Excluded from version control.
+
+## CLI Commands for LLM Agents
+
+- `python -m mail_connector.cli init`: Initialize configuration and local database paths.
+- `python -m mail_connector.cli accounts list`: List configured IMAP accounts.
+- `python -m mail_connector.cli sync --account <acc> --folder <fld> [--limit N]`: Sync remote messages to local SQLite cache.
+- `python -m mail_connector.cli search "<query>"`: Full-text search across cached messages (FTS5).
+- `python -m mail_connector.cli read --account <acc> --folder <fld> --uid <uid>`: Retrieve cached message with parsed headers, body, and extracted links.
+- `python -m mail_connector.cli context <email> --mode new|reply [--thread-message-id <id>]`: Assemble context and contact profile for drafting or responding.
+- `python -m mail_connector.cli links --account <acc> --folder <fld> --uid <uid>`: Extract links from cached HTML body without opening them.
+- `python -m mail_connector.cli open-link --account <acc> --folder <fld> --uid <uid> --nr <N> --yes`: Open verified link (requires permissions.open_links=true).
+
+## Important Files
+
+- `mail_connector/cli.py`: CLI dispatcher returning JSON for all commands.
+- `mail_connector/imap_client.py`: Read-only IMAP synchronization and message parsing.
+- `mail_connector/database.py`: SQLite schema, FTS5 full-text indexing, and thread matching.
+- `mail_connector/context.py`: LLM context aggregator with security boundary tags.
+- `mail_connector/profile.py`: Lazy contact profile synthesizer with evidence tracking.
+- `mail_connector/links.py`: Safe HTML link parser (stdlib html.parser).
+- `mail_connector/config.py`: Platform-native config resolution and permission validation.
+- `THIRD_PARTY_LICENSES.md`: Comprehensive SBOM and third-party license inventory.
+- `SECURITY.md`: Bilingual security policy with committed 48h response SLA.
+- `README.md`: English documentation, badges, architecture, and quickstart.
+- `README_de.md`: German documentation with identical section structure.
