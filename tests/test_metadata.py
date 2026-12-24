@@ -30,7 +30,6 @@ def test_readme_badges_present_and_consistent():
 
     badges = [
         "https://img.shields.io/badge/python-3.10%2B-blue.svg",
-        "https://img.shields.io/badge/tests-73%20passed-brightgreen.svg",
         "https://img.shields.io/badge/CLI-JSON-orange.svg",
         "https://img.shields.io/badge/org-13upto200-blue.svg",
     ]

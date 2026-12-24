@@ -10,7 +10,6 @@
 <p align="center">
   <a href="https://github.com/13upto200/mail-connector/actions"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
-  <a href="tests"><img src="https://img.shields.io/badge/tests-73%20passed-brightgreen.svg" alt="Tests: 73 passed"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/CLI-JSON-orange.svg" alt="CLI: JSON"></a>
   <a href="#safety-model"><img src="https://img.shields.io/badge/safety-Read--Only%20IMAP-blueviolet.svg" alt="Safety: Read-Only IMAP"></a>
   <a href="#architecture"><img src="https://img.shields.io/badge/cache-SQLite%20FTS5-lightgrey.svg" alt="Cache: SQLite FTS5"></a>

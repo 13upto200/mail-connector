@@ -80,7 +80,7 @@ The following tools are utilized exclusively for offline automated testing, code
 | `INV-LANG-07` | Stable Protocol & Language Contract | Human-readable documentation in bilingual English/German, while CLI subcommands and JSON keys remain stable English tokens. |
 | `INV-ISOL-08` | Strict State Isolation | Local mail databases reside strictly in platform-native app directories, completely isolated from git repositories. |
 | `INV-AUDIT-09` | Complete SPDX Audit Transparency | 100% Python standard library at runtime; zero mandatory external runtime dependencies and zero copyleft risks. |
-| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with committed 48h response / 5-day triage security SLA. |
+| `INV-SLA-10` | Cross-Platform Parity & SLA | Consistent behavior across Windows, Linux, and macOS with targeted 48h response / 5-day triage security SLA. |
 
 ---
 
