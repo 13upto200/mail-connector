@@ -47,6 +47,6 @@ mail-connector (`cli-llm-imap-connector`) is a Python package and CLI utility de
 - `mail_connector/links.py`: Safe HTML link parser (stdlib html.parser).
 - `mail_connector/config.py`: Platform-native config resolution and permission validation.
 - `THIRD_PARTY_LICENSES.md`: Comprehensive SBOM and third-party license inventory.
-- `SECURITY.md`: Bilingual security policy with committed 48h response SLA.
+- `SECURITY.md`: Bilingual security policy with targeted 48h response SLA.
 - `README.md`: English documentation, badges, architecture, and quickstart.
 - `README_de.md`: German documentation with identical section structure.
